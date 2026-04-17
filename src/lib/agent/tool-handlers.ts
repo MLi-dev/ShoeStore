@@ -84,7 +84,7 @@ export async function executeToolCall(
       const { item_id } = input as { item_id: string }
       const cart = CartStore.removeItem(user.id, item_id)
       if (!cart) throw new Error(`Cart item ${item_id} not found`)
-      return { success: true, itemCount: cart.items.length }
+      return { success: true, itemCount: cart.items.reduce((sum, i) => sum + i.quantity, 0) }
     }
 
     case 'get_orders': {
@@ -116,6 +116,7 @@ export async function executeToolCall(
       if (!cancelable.includes(order.orderStatus))
         throw new Error(`Cannot cancel order with status: ${order.orderStatus}`)
       const updated = OrderStore.updateStatus(order_id, 'canceled')
+      if (!updated) throw new Error('Failed to update order status')
       return { success: true, order: updated }
     }
 
@@ -127,6 +128,7 @@ export async function executeToolCall(
       if (order.orderStatus !== 'shipped')
         throw new Error(`Only shipped orders can be returned (status: ${order.orderStatus})`)
       const updated = OrderStore.updateStatus(order_id, 'returned')
+      if (!updated) throw new Error('Failed to update order status')
       return { success: true, order: updated }
     }
 
