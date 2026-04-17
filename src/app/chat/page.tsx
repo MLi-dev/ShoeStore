@@ -32,6 +32,7 @@ export default function ChatPage() {
       (e): e is ChatMessage => e.role === 'user' || e.role === 'assistant',
     )
 
+    let reader: ReadableStreamDefaultReader<Uint8Array> | undefined
     try {
       const res = await fetch('/api/chat', {
         method: 'POST',
@@ -51,16 +52,16 @@ export default function ChatPage() {
         return
       }
 
-      const reader = res.body?.getReader()
       const decoder = new TextDecoder()
       let assistantText = ''
       let hasAssistantEntry = false
 
+      reader = res.body?.getReader()
       if (reader) {
         while (true) {
           const { done, value } = await reader.read()
           if (done) break
-          const chunk = decoder.decode(value)
+          const chunk = decoder.decode(value, { stream: true })
           const lines = chunk.split('\n').filter((l) => l.startsWith('data: '))
 
           for (const line of lines) {
@@ -131,6 +132,7 @@ export default function ChatPage() {
         { role: 'assistant', content: 'Connection error. Please try again.' },
       ])
     } finally {
+      reader?.cancel()
       setStreaming(false)
     }
   }
