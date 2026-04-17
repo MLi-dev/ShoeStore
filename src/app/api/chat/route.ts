@@ -53,8 +53,8 @@ export async function POST(req: NextRequest) {
           }
         }
       } catch (err) {
-        const msg = err instanceof Error ? err.message : 'Unknown error'
-        send(JSON.stringify({ type: 'text_delta', text: `Sorry, something went wrong: ${msg}` }))
+        console.error('[chat] agent stream error', err)
+        send(JSON.stringify({ type: 'text_delta', text: 'Sorry, something went wrong. Please try again.' }))
         send('[DONE]')
       } finally {
         controller.close()
