@@ -1,0 +1,305 @@
+import type { Product } from "@/types/product";
+
+export const SEED_PRODUCTS: Product[] = [
+	{
+		id: "prod_001",
+		sku: "NK-AZP-001",
+		name: "Air Zoom Pulse",
+		brand: "Nike",
+		category: "running",
+		description:
+			"Lightweight daily trainer with responsive foam and breathable mesh upper. Perfect for high-mileage training runs.",
+		unitPrice: 129.99,
+		inventory: 48,
+		imageUrl: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600",
+		variants: [
+			{ size: "7", stock: 5 },
+			{ size: "8", stock: 10 },
+			{ size: "9", stock: 12 },
+			{ size: "10", stock: 10 },
+			{ size: "11", stock: 8 },
+			{ size: "12", stock: 3 },
+		],
+		tags: ["running", "lightweight", "daily trainer"],
+	},
+	{
+		id: "prod_002",
+		sku: "AD-UB22-002",
+		name: "Ultraboost 22",
+		brand: "Adidas",
+		category: "running",
+		description:
+			"Premium running shoe with BOOST midsole technology for incredible energy return. Continental rubber outsole for superior grip.",
+		unitPrice: 179.99,
+		inventory: 40,
+		imageUrl:
+			"https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600",
+		variants: [
+			{ size: "7", stock: 4 },
+			{ size: "8", stock: 8 },
+			{ size: "9", stock: 10 },
+			{ size: "10", stock: 8 },
+			{ size: "11", stock: 10 },
+		],
+		tags: ["running", "boost", "energy return"],
+	},
+	{
+		id: "prod_003",
+		sku: "NB-FF1080-003",
+		name: "Fresh Foam 1080v13",
+		brand: "New Balance",
+		category: "running",
+		description:
+			"Max cushion running shoe with Fresh Foam X midsole. Ideal for long-distance comfort and protection.",
+		unitPrice: 154.99,
+		inventory: 30,
+		imageUrl:
+			"https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600",
+		variants: [
+			{ size: "8", stock: 7 },
+			{ size: "9", stock: 9 },
+			{ size: "10", stock: 9 },
+			{ size: "11", stock: 5 },
+		],
+		tags: ["running", "max cushion", "long distance"],
+	},
+	{
+		id: "prod_004",
+		sku: "NK-RI3-004",
+		name: "React Infinity Run 3",
+		brand: "Nike",
+		category: "running",
+		description:
+			"Designed to help reduce injury with a wider base and React foam. A reliable everyday trainer.",
+		unitPrice: 159.99,
+		inventory: 22,
+		imageUrl:
+			"https://images.unsplash.com/photo-1539185441755-769473a23570?w=600",
+		variants: [
+			{ size: "7", stock: 3 },
+			{ size: "8", stock: 6 },
+			{ size: "9", stock: 8 },
+			{ size: "10", stock: 5 },
+		],
+		tags: ["running", "injury prevention", "react foam"],
+	},
+	{
+		id: "prod_005",
+		sku: "AD-SS-005",
+		name: "Stan Smith",
+		brand: "Adidas",
+		category: "casual",
+		description:
+			"Iconic tennis-inspired sneaker with clean leather upper and perforated 3-Stripes. A timeless classic.",
+		unitPrice: 89.99,
+		inventory: 60,
+		imageUrl: "https://images.unsplash.com/photo-1561861422-a549073e547a?w=600",
+		variants: [
+			{ size: "7", stock: 10 },
+			{ size: "8", stock: 15 },
+			{ size: "9", stock: 15 },
+			{ size: "10", stock: 12 },
+			{ size: "11", stock: 8 },
+		],
+		tags: ["casual", "classic", "leather"],
+	},
+	{
+		id: "prod_006",
+		sku: "CV-CTHI-006",
+		name: "Chuck Taylor All Star Hi",
+		brand: "Converse",
+		category: "casual",
+		description:
+			"The original basketball shoe turned streetwear icon. Canvas upper with vulcanized rubber sole.",
+		unitPrice: 74.99,
+		inventory: 75,
+		imageUrl:
+			"https://images.unsplash.com/photo-1494496195158-c3bc4b0c4b12?w=600",
+		variants: [
+			{ size: "7", stock: 12 },
+			{ size: "8", stock: 18 },
+			{ size: "9", stock: 20 },
+			{ size: "10", stock: 15 },
+			{ size: "11", stock: 10 },
+		],
+		tags: ["casual", "canvas", "streetwear", "classic"],
+	},
+	{
+		id: "prod_007",
+		sku: "NB-574-007",
+		name: "New Balance 574",
+		brand: "New Balance",
+		category: "casual",
+		description:
+			"A heritage sneaker blending suede and mesh with ENCAP midsole technology. Versatile everyday wear.",
+		unitPrice: 99.99,
+		inventory: 40,
+		imageUrl:
+			"https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?w=600",
+		variants: [
+			{ size: "8", stock: 8 },
+			{ size: "9", stock: 12 },
+			{ size: "10", stock: 12 },
+			{ size: "11", stock: 8 },
+		],
+		tags: ["casual", "heritage", "suede"],
+	},
+	{
+		id: "prod_008",
+		sku: "AD-GZL-008",
+		name: "Adidas Gazelle",
+		brand: "Adidas",
+		category: "casual",
+		description:
+			"Retro suede trainer with a slim profile. A streetwear staple since the 1960s.",
+		unitPrice: 109.99,
+		inventory: 45,
+		imageUrl: "https://images.unsplash.com/photo-1543508282-6319a3e2621f?w=600",
+		variants: [
+			{ size: "7", stock: 8 },
+			{ size: "8", stock: 12 },
+			{ size: "9", stock: 12 },
+			{ size: "10", stock: 8 },
+			{ size: "11", stock: 5 },
+		],
+		tags: ["casual", "retro", "suede", "streetwear"],
+	},
+	{
+		id: "prod_009",
+		sku: "NK-LBJ21-009",
+		name: "LeBron 21",
+		brand: "Nike",
+		category: "basketball",
+		description:
+			"Elite basketball shoe engineered for LeBron James with Air Max cushioning and full-length Zoom unit.",
+		unitPrice: 199.99,
+		inventory: 20,
+		imageUrl:
+			"https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=600",
+		variants: [
+			{ size: "9", stock: 4 },
+			{ size: "10", stock: 6 },
+			{ size: "11", stock: 6 },
+			{ size: "12", stock: 4 },
+		],
+		tags: ["basketball", "performance", "air max"],
+	},
+	{
+		id: "prod_010",
+		sku: "NK-AJ38-010",
+		name: "Air Jordan 38",
+		brand: "Nike",
+		category: "basketball",
+		description:
+			"The latest Jordan signature shoe with Zoom Air cushioning and a herringbone outsole for multi-directional traction.",
+		unitPrice: 184.99,
+		inventory: 18,
+		imageUrl: "https://images.unsplash.com/photo-1556906781-9a412961a28c?w=600",
+		variants: [
+			{ size: "8", stock: 3 },
+			{ size: "9", stock: 5 },
+			{ size: "10", stock: 5 },
+			{ size: "11", stock: 5 },
+		],
+		tags: ["basketball", "jordan", "zoom air"],
+	},
+	{
+		id: "prod_011",
+		sku: "AD-HV7-011",
+		name: "Harden Vol. 7",
+		brand: "Adidas",
+		category: "basketball",
+		description:
+			"James Harden signature shoe with Lightstrike Pro cushioning and a wide platform for stability.",
+		unitPrice: 159.99,
+		inventory: 15,
+		imageUrl:
+			"https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=600",
+		variants: [
+			{ size: "9", stock: 4 },
+			{ size: "10", stock: 5 },
+			{ size: "11", stock: 4 },
+			{ size: "12", stock: 2 },
+		],
+		tags: ["basketball", "signature", "lightstrike"],
+	},
+	{
+		id: "prod_012",
+		sku: "SL-XU4-012",
+		name: "X Ultra 4 GTX",
+		brand: "Salomon",
+		category: "hiking",
+		description:
+			"Gore-Tex waterproof hiking shoe with CONTAGRIP outsole and Ortholite comfort footbed. Built for rugged trails.",
+		unitPrice: 144.99,
+		inventory: 25,
+		imageUrl:
+			"https://images.unsplash.com/photo-1510217628680-cc28f2035e35?w=600",
+		variants: [
+			{ size: "8", stock: 5 },
+			{ size: "9", stock: 7 },
+			{ size: "10", stock: 8 },
+			{ size: "11", stock: 5 },
+		],
+		tags: ["hiking", "waterproof", "gore-tex", "trail"],
+	},
+	{
+		id: "prod_013",
+		sku: "MR-M3-013",
+		name: "Moab 3 Mid WP",
+		brand: "Merrell",
+		category: "hiking",
+		description:
+			"Waterproof mid-cut hiking boot with Vibram outsole. A bestseller for good reason — durable, comfortable, reliable.",
+		unitPrice: 124.99,
+		inventory: 30,
+		imageUrl:
+			"https://images.unsplash.com/photo-1520219306100-ec4afba0c9be?w=600",
+		variants: [
+			{ size: "8", stock: 6 },
+			{ size: "9", stock: 9 },
+			{ size: "10", stock: 9 },
+			{ size: "11", stock: 6 },
+		],
+		tags: ["hiking", "waterproof", "vibram", "mid-cut"],
+	},
+	{
+		id: "prod_014",
+		sku: "NK-DSS-014",
+		name: "Dress Step Oxford",
+		brand: "Nike",
+		category: "formal",
+		description:
+			"Sleek leather Oxford with a cushioned insole. Office-to-event versatility with modern athletic DNA.",
+		unitPrice: 134.99,
+		inventory: 20,
+		imageUrl:
+			"https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=600",
+		variants: [
+			{ size: "8", stock: 4 },
+			{ size: "9", stock: 6 },
+			{ size: "10", stock: 6 },
+			{ size: "11", stock: 4 },
+		],
+		tags: ["formal", "leather", "oxford", "office"],
+	},
+	{
+		id: "prod_015",
+		sku: "NB-NSSOCKS-015",
+		name: "Performance Running Socks 3-Pack",
+		brand: "New Balance",
+		category: "accessories",
+		description:
+			"Moisture-wicking compression socks with arch support. Compatible with any athletic shoe.",
+		unitPrice: 19.99,
+		inventory: 150,
+		imageUrl:
+			"https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?w=600",
+		variants: [
+			{ size: "S", stock: 50 },
+			{ size: "M", stock: 60 },
+			{ size: "L", stock: 40 },
+		],
+		tags: ["accessories", "socks", "running", "compression"],
+	},
+];

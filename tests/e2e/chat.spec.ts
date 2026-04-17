@@ -35,9 +35,11 @@ test.describe('Chat — Sol assistant', () => {
       page.locator('.font-mono', { hasText: 'search_products' }),
     ).toBeVisible({ timeout: 15000 })
 
-    // Assistant reply must follow
+    // Wait for streaming to complete (pulse indicator gone)
+    await expect(page.locator('.animate-pulse')).not.toBeVisible({ timeout: 20000 })
+    // Then verify a non-empty assistant bubble exists
     const assistantBubbles = page.locator('.bg-white.border.border-gray-200')
-    await expect(assistantBubbles.last()).not.toBeEmpty({ timeout: 20000 })
+    await expect(assistantBubbles.last()).not.toBeEmpty()
   })
 
   test('add to cart flow shows two tool pills', async ({ page }) => {

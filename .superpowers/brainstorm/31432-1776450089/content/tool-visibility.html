@@ -1,0 +1,82 @@
+<h2>When Sol uses a tool, what should the user see?</h2>
+<p class="subtitle">For example, when you ask "add Nike Air Max size 10 to my cart" — Sol calls an add-to-cart tool behind the scenes. How much of that should be visible?</p>
+
+<div class="cards" style="grid-template-columns: repeat(3, 1fr);">
+
+  <!-- Option A: Hidden -->
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup" style="margin:0;border:none;background:transparent;">
+        <div class="mockup-body" style="padding:12px;display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;gap:8px;flex-direction:row-reverse;align-items:flex-end;">
+            <div style="width:28px;height:28px;border-radius:50%;background:#4F46E5;display:flex;align-items:center;justify-content:center;font-size:10px;color:white;flex-shrink:0;">U</div>
+            <div style="background:#4F46E5;color:white;border-radius:12px 12px 4px 12px;padding:8px 12px;font-size:11px;max-width:80%;">Add Nike Air Max size 10 to my cart</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-end;">
+            <div style="width:28px;height:28px;border-radius:50%;background:#E5E7EB;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;">🤖</div>
+            <div style="background:white;border:1px solid #E5E7EB;border-radius:12px 12px 12px 4px;padding:8px 12px;font-size:11px;max-width:80%;box-shadow:0 1px 2px rgba(0,0,0,0.05);">Done! I've added Nike Air Max, size 10 to your cart. You now have 1 item.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — Hidden (clean)</h3>
+      <p>Tool calls happen silently. User only sees the final answer. Cleanest UX, but no transparency into what the assistant is doing.</p>
+    </div>
+  </div>
+
+  <!-- Option B: Inline tool steps -->
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup" style="margin:0;border:none;background:transparent;">
+        <div class="mockup-body" style="padding:12px;display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;gap:8px;flex-direction:row-reverse;align-items:flex-end;">
+            <div style="width:28px;height:28px;border-radius:50%;background:#4F46E5;display:flex;align-items:center;justify-content:center;font-size:10px;color:white;flex-shrink:0;">U</div>
+            <div style="background:#4F46E5;color:white;border-radius:12px 12px 4px 12px;padding:8px 12px;font-size:11px;max-width:80%;">Add Nike Air Max size 10 to my cart</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <div style="width:28px;height:28px;border-radius:50%;background:#E5E7EB;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;">🤖</div>
+            <div style="display:flex;flex-direction:column;gap:6px;max-width:80%;">
+              <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;padding:6px 10px;font-size:10px;color:#15803D;display:flex;align-items:center;gap:6px;">
+                <span>✓</span> <span>add_to_cart — Nike Air Max, size 10</span>
+              </div>
+              <div style="background:white;border:1px solid #E5E7EB;border-radius:12px 12px 12px 4px;padding:8px 12px;font-size:11px;box-shadow:0 1px 2px rgba(0,0,0,0.05);">Done! I've added Nike Air Max, size 10 to your cart. You now have 1 item.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — Tool steps visible</h3>
+      <p>Each tool call shows as a small pill between the user message and the reply. Transparent, shows the AI is "working." Good for a demo app.</p>
+    </div>
+  </div>
+
+  <!-- Option C: Expandable -->
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup" style="margin:0;border:none;background:transparent;">
+        <div class="mockup-body" style="padding:12px;display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;gap:8px;flex-direction:row-reverse;align-items:flex-end;">
+            <div style="width:28px;height:28px;border-radius:50%;background:#4F46E5;display:flex;align-items:center;justify-content:center;font-size:10px;color:white;flex-shrink:0;">U</div>
+            <div style="background:#4F46E5;color:white;border-radius:12px 12px 4px 12px;padding:8px 12px;font-size:11px;max-width:80%;">Add Nike Air Max size 10 to my cart</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <div style="width:28px;height:28px;border-radius:50%;background:#E5E7EB;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;">🤖</div>
+            <div style="display:flex;flex-direction:column;gap:6px;max-width:80%;">
+              <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:6px 10px;font-size:10px;color:#64748B;display:flex;align-items:center;gap:6px;cursor:pointer;">
+                <span style="font-size:9px;">▶</span> <span>1 action taken</span> <span style="margin-left:auto;font-size:9px;color:#94A3B8;">click to expand</span>
+              </div>
+              <div style="background:white;border:1px solid #E5E7EB;border-radius:12px 12px 12px 4px;padding:8px 12px;font-size:11px;box-shadow:0 1px 2px rgba(0,0,0,0.05);">Done! I've added Nike Air Max, size 10 to your cart. You now have 1 item.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C — Collapsible details</h3>
+      <p>Tools collapsed by default with a summary ("1 action taken"). Click to expand and see what ran. Best of both worlds, but more UI complexity.</p>
+    </div>
+  </div>
+
+</div>

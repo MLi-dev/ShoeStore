@@ -1,0 +1,4 @@
+{"type":"server-started","port":54265,"host":"127.0.0.1","url_host":"localhost","url":"http://localhost:54265","screen_dir":"/Users/matthew/Dev/ShoeStore/.superpowers/brainstorm/31432-1776450089/content","state_dir":"/Users/matthew/Dev/ShoeStore/.superpowers/brainstorm/31432-1776450089/state"}
+{"type":"screen-added","file":"/Users/matthew/Dev/ShoeStore/.superpowers/brainstorm/31432-1776450089/content/tool-visibility.html"}
+{"type":"screen-added","file":"/Users/matthew/Dev/ShoeStore/.superpowers/brainstorm/31432-1776450089/content/waiting-1.html"}
+{"type":"server-stopped","reason":"idle timeout"}

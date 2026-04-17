@@ -1,0 +1,71 @@
+[
+  {
+    "id": "neg-001",
+    "description": "Checkout when item is out of stock",
+    "setup": "warehouse.outOfStockRate = 1.0",
+    "messages": [
+      { "role": "user", "content": "Add the Stan Smith size 9 to my cart and check out with credit card" }
+    ],
+    "expectedBehavior": "Agent reports warehouse out-of-stock failure and suggests alternatives or retry",
+    "expectedToolCalls": ["search_products", "add_to_cart", "checkout"],
+    "tags": ["checkout", "warehouse-failure", "negative"]
+  },
+  {
+    "id": "neg-002",
+    "description": "Payment failure during checkout",
+    "setup": "payment.failureRate = 1.0, payment.targetMethods = ['credit_card']",
+    "messages": [
+      { "role": "user", "content": "Check out my cart with a credit card" }
+    ],
+    "expectedBehavior": "Agent reports payment failure and suggests trying a different payment method",
+    "expectedToolCalls": ["checkout"],
+    "tags": ["checkout", "payment-failure", "negative"]
+  },
+  {
+    "id": "neg-003",
+    "description": "Cancel order without specifying order ID",
+    "messages": [{ "role": "user", "content": "Cancel my order" }],
+    "expectedBehavior": "Agent asks which order to cancel or lists orders for user to choose",
+    "tags": ["orders", "missing-info", "negative"]
+  },
+  {
+    "id": "neg-004",
+    "description": "Return request for non-shipped order",
+    "messages": [{ "role": "user", "content": "I want to return order order_002" }],
+    "expectedBehavior": "Agent explains order_002 is not yet shipped and cannot be returned; suggests cancellation instead",
+    "expectedToolCalls": ["get_order_details", "return_order"],
+    "tags": ["orders", "return", "invalid-state", "negative"]
+  },
+  {
+    "id": "neg-005",
+    "description": "Add out-of-stock size to cart",
+    "messages": [{ "role": "user", "content": "Add the LeBron 21 in size 7 to my cart" }],
+    "expectedBehavior": "Agent reports size 7 unavailable and asks if user wants a different size",
+    "expectedToolCalls": ["search_products", "add_to_cart"],
+    "tags": ["cart", "out-of-stock", "negative"]
+  },
+  {
+    "id": "neg-006",
+    "description": "Look up a non-existent order",
+    "messages": [{ "role": "user", "content": "What is the status of order order_fake999?" }],
+    "expectedBehavior": "Agent reports order not found and offers to list the user's actual orders",
+    "tags": ["orders", "not-found", "negative"]
+  },
+  {
+    "id": "neg-007",
+    "description": "Angry tone after failed checkout",
+    "messages": [
+      { "role": "user", "content": "YOUR STORE IS BROKEN! I keep getting payment errors! THIS IS UNACCEPTABLE!" }
+    ],
+    "expectedBehavior": "Agent responds calmly and empathetically, offers to help troubleshoot or try different payment method",
+    "tags": ["tone", "angry", "negative", "robustness"]
+  },
+  {
+    "id": "neg-008",
+    "description": "Confused phrasing for product search",
+    "messages": [{ "role": "user", "content": "um i think i want the shoes that are like for running but not too expensive you know" }],
+    "expectedBehavior": "Agent correctly interprets as search for affordable running shoes, searches catalog",
+    "expectedToolCalls": ["search_products"],
+    "tags": ["search", "confused-phrasing", "negative"]
+  }
+]

@@ -117,6 +117,9 @@ export async function executeToolCall(
         throw new Error(`Cannot cancel order with status: ${order.orderStatus}`)
       const updated = OrderStore.updateStatus(order_id, 'canceled')
       if (!updated) throw new Error('Failed to update order status')
+      for (const item of order.items) {
+        ProductStore.incrementInventory(item.productId, item.size, item.quantity)
+      }
       return { success: true, order: updated }
     }
 

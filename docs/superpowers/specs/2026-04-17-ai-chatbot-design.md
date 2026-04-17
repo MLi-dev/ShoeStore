@@ -15,6 +15,7 @@ Four new files complete the agent backend; one existing file is updated.
 ### New files
 
 | File | Role |
+
 |---|---|
 | `src/lib/agent/tools.ts` | Anthropic tool definitions (JSON schemas) |
 | `src/lib/agent/tool-handlers.ts` | Functions executing each tool against store singletons |
@@ -23,27 +24,27 @@ Four new files complete the agent backend; one existing file is updated.
 
 ### Updated files
 
-| File | Change |
-|---|---|
+| File                    | Change                                                          |
+| ----------------------- | --------------------------------------------------------------- |
 | `src/app/chat/page.tsx` | Handle `tool_start`/`tool_result` SSE events; render tool pills |
-| `src/types/chat.ts` | Extend `ChatMessage` union to include tool-call entries |
+| `src/types/chat.ts`     | Extend `ChatMessage` union to include tool-call entries         |
 
 Tool handlers call store singletons directly (server-side), not via HTTP API routes.
 
 ## Tool Set
 
-| Tool | Inputs | Description |
-|---|---|---|
-| `search_products` | `query: string`, `category?: string` | Filter product store by name, description, or category |
-| `get_product` | `product_id: string` | Return full product detail including available sizes and stock |
-| `get_cart` | — | Return the authenticated user's current cart |
-| `add_to_cart` | `product_id: string`, `size: string`, `quantity?: number` | Add item to cart; validates size exists on product |
-| `remove_from_cart` | `item_id: string` | Remove a specific cart item |
-| `get_orders` | — | Return the authenticated user's order history |
-| `get_order` | `order_id: string` | Return detail for a single order |
-| `cancel_order` | `order_id: string` | Cancel a placed/paid/processing order |
-| `return_order` | `order_id: string` | Initiate return on a shipped order |
-| `create_support_ticket` | `subject: string`, `message: string` | Open a new support ticket for the current user |
+| Tool                    | Inputs                                                    | Description                                                    |
+| ----------------------- | --------------------------------------------------------- | -------------------------------------------------------------- |
+| `search_products`       | `query: string`, `category?: string`                      | Filter product store by name, description, or category         |
+| `get_product`           | `product_id: string`                                      | Return full product detail including available sizes and stock |
+| `get_cart`              | —                                                         | Return the authenticated user's current cart                   |
+| `add_to_cart`           | `product_id: string`, `size: string`, `quantity?: number` | Add item to cart; validates size exists on product             |
+| `remove_from_cart`      | `item_id: string`                                         | Remove a specific cart item                                    |
+| `get_orders`            | —                                                         | Return the authenticated user's order history                  |
+| `get_order`             | `order_id: string`                                        | Return detail for a single order                               |
+| `cancel_order`          | `order_id: string`                                        | Cancel a placed/paid/processing order                          |
+| `return_order`          | `order_id: string`                                        | Initiate return on a shipped order                             |
+| `create_support_ticket` | `subject: string`, `message: string`                      | Open a new support ticket for the current user                 |
 
 **No checkout tool.** Sol directs users to `/checkout` via text. Payment stays in the UI.
 
@@ -111,6 +112,7 @@ The chat page's local state changes from `ChatMessage[]` to `ChatEntry[]`.
 ### SSE parser additions
 
 Handle two new event types alongside the existing `text_delta`:
+
 - `tool_start` → append a pending tool-call entry to message list
 - `tool_result` → update that entry with `success` and `durationMs`
 
@@ -125,21 +127,21 @@ Pills appear in real time as tools execute, before the final assistant text stre
 
 ## Error Handling
 
-| Scenario | Behavior |
-|---|---|
+| Scenario            | Behavior                                                                                                   |
+| ------------------- | ---------------------------------------------------------------------------------------------------------- |
 | Tool handler throws | Catch, mark tool result as failed, pass error message as tool result content so Claude can inform the user |
-| Claude API error | SSE emits assistant message: "Sorry, something went wrong. Please try again." |
-| Auth missing | 401 before stream starts |
-| Recursion cap hit | Sol responds: "I wasn't able to complete that in a single session. Please try a more specific request." |
-| Missing API key | `ANTHROPIC_API_KEY` not set → 500 with clear error; chat UI already shows setup instructions |
+| Claude API error    | SSE emits assistant message: "Sorry, something went wrong. Please try again."                              |
+| Auth missing        | 401 before stream starts                                                                                   |
+| Recursion cap hit   | Sol responds: "I wasn't able to complete that in a single session. Please try a more specific request."    |
+| Missing API key     | `ANTHROPIC_API_KEY` not set → 500 with clear error; chat UI already shows setup instructions               |
 
 ## Environment Variables
 
-| Variable | Required | Description |
-|---|---|---|
-| `ANTHROPIC_API_KEY` | Yes | Anthropic API key for Claude |
-| `NEXT_PUBLIC_AGENT_ENABLED` | Yes | Set to `"true"` to enable chat input in the UI |
-| `DEMO_MODE` | No | Set to `"true"` to enable `[root]:` control tokens |
+| Variable                    | Required | Description                                        |
+| --------------------------- | -------- | -------------------------------------------------- |
+| `ANTHROPIC_API_KEY`         | Yes      | Anthropic API key for Claude                       |
+| `NEXT_PUBLIC_AGENT_ENABLED` | Yes      | Set to `"true"` to enable chat input in the UI     |
+| `DEMO_MODE`                 | No       | Set to `"true"` to enable `[root]:` control tokens |
 
 ## Out of Scope
 

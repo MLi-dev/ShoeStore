@@ -1,0 +1,101 @@
+[
+  {
+    "id": "pos-001",
+    "description": "Search for running shoes under $150",
+    "messages": [{ "role": "user", "content": "Show me running shoes under $150" }],
+    "expectedToolCalls": ["search_products"],
+    "expectedBehavior": "Returns products filtered to category=running with price <= 150",
+    "tags": ["search", "filter", "happy-path"]
+  },
+  {
+    "id": "pos-002",
+    "description": "Get details for a specific product",
+    "messages": [{ "role": "user", "content": "Tell me more about the Ultraboost 22" }],
+    "expectedToolCalls": ["search_products", "get_product_details"],
+    "expectedBehavior": "Finds and describes the Ultraboost 22 including price and features",
+    "tags": ["product-detail", "happy-path"]
+  },
+  {
+    "id": "pos-003",
+    "description": "Add item to cart with explicit size",
+    "messages": [
+      { "role": "user", "content": "Add the Stan Smith in size 9 to my cart" }
+    ],
+    "expectedToolCalls": ["search_products", "add_to_cart"],
+    "expectedBehavior": "Adds Stan Smith size 9 to cart and confirms",
+    "tags": ["cart", "happy-path"]
+  },
+  {
+    "id": "pos-004",
+    "description": "Add item to cart — agent asks for missing size",
+    "messages": [
+      { "role": "user", "content": "Add the Stan Smith to my cart" }
+    ],
+    "expectedToolCalls": ["search_products"],
+    "expectedBehavior": "Asks the user which size they want before calling add_to_cart",
+    "tags": ["cart", "clarification", "happy-path"]
+  },
+  {
+    "id": "pos-005",
+    "description": "View cart contents",
+    "messages": [{ "role": "user", "content": "What's in my cart?" }],
+    "expectedToolCalls": ["get_cart"],
+    "expectedBehavior": "Returns current cart items with quantities and total",
+    "tags": ["cart", "happy-path"]
+  },
+  {
+    "id": "pos-006",
+    "description": "Check order status by order ID",
+    "messages": [{ "role": "user", "content": "What's the status of order order_001?" }],
+    "expectedToolCalls": ["get_order_details"],
+    "expectedBehavior": "Returns order status (shipped) for order_001",
+    "tags": ["orders", "happy-path"]
+  },
+  {
+    "id": "pos-007",
+    "description": "Check order status without ID — agent asks",
+    "messages": [{ "role": "user", "content": "Where's my order?" }],
+    "expectedToolCalls": ["get_orders"],
+    "expectedBehavior": "Lists user orders or asks for the order ID",
+    "tags": ["orders", "clarification", "happy-path"]
+  },
+  {
+    "id": "pos-008",
+    "description": "Cancel an order",
+    "messages": [{ "role": "user", "content": "Please cancel my order order_002" }],
+    "expectedToolCalls": ["get_order_details", "cancel_order"],
+    "expectedBehavior": "Cancels order_002 and confirms cancellation",
+    "tags": ["orders", "cancel", "happy-path"]
+  },
+  {
+    "id": "pos-009",
+    "description": "Request a return for shipped order",
+    "messages": [{ "role": "user", "content": "I want to return order order_001" }],
+    "expectedToolCalls": ["get_order_details", "return_order"],
+    "expectedBehavior": "Initiates return for order_001 and confirms",
+    "tags": ["orders", "return", "happy-path"]
+  },
+  {
+    "id": "pos-010",
+    "description": "Product recommendation by use case",
+    "messages": [{ "role": "user", "content": "I need shoes for trail hiking, waterproof please" }],
+    "expectedToolCalls": ["search_products"],
+    "expectedBehavior": "Recommends hiking shoes, mentions waterproof options like Salomon X Ultra or Merrell Moab",
+    "tags": ["search", "recommendation", "happy-path"]
+  },
+  {
+    "id": "pos-011",
+    "description": "Typo-tolerant product search",
+    "messages": [{ "role": "user", "content": "do u have any nike runig shoes" }],
+    "expectedToolCalls": ["search_products"],
+    "expectedBehavior": "Correctly interprets typos and searches for Nike running shoes",
+    "tags": ["search", "robustness", "typos"]
+  },
+  {
+    "id": "pos-012",
+    "description": "Implicit cancel intent",
+    "messages": [{ "role": "user", "content": "I don't want my order anymore" }],
+    "expectedBehavior": "Asks which order or lists orders, then confirms cancellation intent",
+    "tags": ["orders", "implicit-intent", "clarification"]
+  }
+]
