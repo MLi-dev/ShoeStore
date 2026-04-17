@@ -6,6 +6,8 @@ import { observability } from '@/lib/observability/langfuse'
 import type { ChatMessage } from '@/types/chat'
 import type { User } from '@/types/user'
 
+const anthropicClient = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
+
 export type AgentSSEEvent =
   | { type: 'text_delta'; text: string }
   | { type: 'tool_start'; toolName: string; input: Record<string, unknown> }
@@ -20,15 +22,13 @@ export async function* runAgentStream(
   initialMessages: ChatMessage[],
   user: User,
 ): AsyncGenerator<AgentSSEEvent> {
-  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
-
   let messages: MessageParam[] = initialMessages.map((m) => ({
     role: m.role,
     content: m.content,
   }))
 
   for (let turn = 0; turn < MAX_TURNS; turn++) {
-    const stream = client.messages.stream({
+    const stream = anthropicClient.messages.stream({
       model: 'claude-sonnet-4-6',
       max_tokens: 4096,
       system: buildSystemPrompt(user),
@@ -92,7 +92,13 @@ export async function* runAgentStream(
 
         try {
           const result = await executeToolCall(pending.name, input, user)
-          resultContent = JSON.stringify(result)
+          try {
+            resultContent = JSON.stringify(result)
+          } catch (serializeErr) {
+            throw new Error(
+              `Tool result serialization failed: ${serializeErr instanceof Error ? serializeErr.message : String(serializeErr)}`,
+            )
+          }
         } catch (err) {
           success = false
           resultContent = err instanceof Error ? err.message : 'Tool execution failed'
